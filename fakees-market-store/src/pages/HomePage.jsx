@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { getProducts } from "../helpers/api";
 import { Link } from "react-router-dom";
 
-import Navigation from "../components/Navigation";
+import SiteHeader from "../components/SiteHeader";
 import ProductCard from "../components/ProductCard";
 import AnnouncementBanner from "../components/AnnouncementBanner";
 import CategoryLinks from "../components/CategoryLinks";
+import BestSellersCards from "../components/BestSellerCards";
 
 const categories = ["Casual", "Compression", "Sport", "Dress"];
 
@@ -21,18 +22,11 @@ export default function HomePage() {
   return (
     <main className="home-page">
       <AnnouncementBanner text={"Free shipping on orders over $50"} />
-
-      <header className="site-header">
-        <Link className="logo" to="/">
-          FAKEES
-        </Link>
-        <Navigation />
-        <Link className="cart-link" to="/cart">
-          Cart
-        </Link>
-      </header>
-
+      <SiteHeader />
       <CategoryLinks />
+      <div className="high-rated">
+        <BestSellersCards />
+      </div>
 
       <section className="hero">
         <p className="hero-eyebrow">The new season is here</p>

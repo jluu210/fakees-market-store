@@ -1,0 +1,65 @@
+.bestsellers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.5rem 5%;
+  background: #fff;
+}
+
+.bestseller-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  height: 72px;
+  overflow: hidden;
+  padding: 0.4rem;
+  background: #f5f3ef;
+  color: #222;
+  text-decoration: none;
+  font-size: 0.75rem;
+
+  span:first-of-type {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+    line-height: 1.2;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  img {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  span:first-of-type {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+  }
+
+  span:last-of-type {
+    display: inline;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  // span:last-of-type {
+  //   display: none;
+  // }
+}
+
+@media (max-width: 600px) {
+  .bestsellers {
+    display: none;
+  }
+}
