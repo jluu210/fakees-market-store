@@ -1,9 +1,158 @@
 .about-page {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
+  color: #222;
+}
+
+.about-hero {
+  min-height: 320px;
+  padding: 4rem 1.5rem;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(120deg, #718b9b, #b4c2c6);
+
+  h1 {
+    max-width: 750px;
+    margin: 0.4rem 0;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.98;
+    text-transform: uppercase;
+  }
+
+  > p:not(.hero-eyebrow) {
+    max-width: 580px;
+    margin: 0.75rem 0 1.5rem;
+    line-height: 1.6;
+  }
+}
+
+.about-eyebrow,
+.hero-eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 3rem;
+  padding: 4rem 8%;
+}
+
+.about-story-copy {
+  max-width: 600px;
+
+  h2 {
+    margin: 0.7rem 0 1rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+
+  p:not(.about-eyebrow) {
+    line-height: 1.7;
+  }
+}
+
+.about-story-panel {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: linear-gradient(140deg, #557977, #b4cbc0);
+  color: #fff;
+  font-size: clamp(1.5rem, 2vw, 2.5rem);
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 5px #333;
+}
+
+.about-values {
+  padding: 3rem 8%;
+  background: #f5f3ef;
+  text-align: center;
+
+  > h2 {
+    max-width: 650px;
+    margin: 0.7rem auto 2rem;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+  }
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.about-value-card {
+  padding: 1.5rem;
+  border-radius: 0.7rem;
+  background: #fff;
+
+  h3 {
+    margin: 0.7rem 0;
+  }
 
   p {
+    margin-bottom: 0;
     line-height: 1.6;
+  }
+}
+
+.about-value-number {
+  color: #718b9b;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.about-cta {
+  padding: 3.5rem 1.5rem;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+  }
+
+  p {
+    max-width: 520px;
+    line-height: 1.6;
+  }
+}
+
+.about-page .shop-button {
+  padding: 0.8rem 1.3rem;
+  border-radius: 2rem;
+  background: #222;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2.5rem 5%;
+  }
+
+  .about-story-panel {
+    min-height: 200px;
+  }
+
+  .about-values {
+    padding: 2.5rem 5%;
+  }
+
+  .about-values-grid {
+    grid-template-columns: 1fr;
   }
 }
