@@ -9,7 +9,7 @@ import {
 import SiteHeader from "../components/SiteHeader";
 import AnnouncementBanner from "../components/AnnouncementBanner";
 import ProductCard from "../components/ProductCard";
-import Rating from "../components/Rating";
+import ProductDetails from "../components/ProductDetails";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
@@ -62,64 +62,13 @@ export default function ProductsPage() {
       <SiteHeader />
 
       {product ? (
-        <section className="product-detail" aria-labelledby="product-title">
-          <div className="product-detail-image">
-            <img src={product.image} alt={product.title} />
-          </div>
-
-          <div className="product-detail-info">
-            <p className="product-category">{product.category}</p>
-            <h1 id="product-title">{product.title}</h1>
-
-            <p className="product-detail-price">${product.price.toFixed(2)}</p>
-
-            <div className="product-rating">
-              <Rating value={product.rating?.rate ?? 0} />
-              <span>
-                {product.rating?.rate ?? "No"} rating
-                {product.rating?.count != null &&
-                  ` · ${product.rating.count} ratings`}
-              </span>
-            </div>
-
-            <p className="product-description">{product.description}</p>
-
-            <div className="product-cart-controls">
-              <span>Quantity</span>
-              <div className="quantity-controls">
-                <button
-                  type="button"
-                  aria-label="Decrease quantity"
-                  onClick={() =>
-                    setQuantity((current) => Math.max(1, current - 1))
-                  }
-                >
-                  −
-                </button>
-                <span aria-live="polite">{quantity}</span>
-                <button
-                  type="button"
-                  aria-label="Increase quantity"
-                  onClick={() => setQuantity((current) => current + 1)}
-                >
-                  +
-                </button>
-                <button
-                  type="button"
-                  className="quantity-delete"
-                  aria-label="Reset quantity"
-                  onClick={() => setQuantity(1)}
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-
-            <button type="button" className="add-to-cart-button">
-              Add to cart
-            </button>
-          </div>
-        </section>
+        <ProductDetails
+          product={product}
+          quantity={quantity}
+          onDecrease={() => setQuantity((current) => Math.max(1, current - 1))}
+          onIncrease={() => setQuantity((current) => current + 1)}
+          onReset={() => setQuantity(1)}
+        />
       ) : (
         <>
           <h1>{category ? `Products: ${category}` : "Products"}</h1>
