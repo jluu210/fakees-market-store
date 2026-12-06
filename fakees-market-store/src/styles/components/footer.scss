@@ -1,0 +1,27 @@
+.site-footer {
+  margin-top: auto;
+  padding: 1.5rem 5%;
+  background: #222;
+  color: #fff;
+}
+
+.site-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+
+  address {
+    font-style: normal;
+    line-height: 1.6;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+.site-footer__store {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}

@@ -2,11 +2,9 @@ import { useEffect, useState } from "react";
 import { getProducts } from "../helpers/api";
 import { Link } from "react-router-dom";
 
-import SiteHeader from "../components/SiteHeader";
-import ProductCard from "../components/ProductCard";
-import AnnouncementBanner from "../components/AnnouncementBanner";
 import CategoryLinks from "../components/CategoryLinks";
 import BestSellersCards from "../components/BestSellerCards";
+import ProductGrid from "../components/ProductGrid";
 
 const categories = ["Casual", "Compression", "Sport", "Dress"];
 
@@ -21,8 +19,6 @@ export default function HomePage() {
 
   return (
     <main className="home-page">
-      <AnnouncementBanner text={"Free shipping on orders over $50"} />
-      <SiteHeader />
       <CategoryLinks />
       <div className="high-rated">
         <BestSellersCards />
@@ -54,12 +50,7 @@ export default function HomePage() {
 
       <section className="featured">
         <h2>Featured products</h2>
-
-        <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <ProductGrid products={products} />
       </section>
     </main>
   );

@@ -1,5 +1,6 @@
 import Rating from "./Rating";
 import QuantitySelector from "./QuantitySelector";
+import { useCart } from "../context/CartContext";
 
 export default function ProductDetails({
   product,
@@ -8,6 +9,8 @@ export default function ProductDetails({
   onIncrease,
   onReset,
 }) {
+  const { addToCart } = useCart();
+
   return (
     <section className="product-detail" aria-labelledby="product-title">
       <div className="product-detail-image">
@@ -38,7 +41,11 @@ export default function ProductDetails({
           onReset={onReset}
         />
 
-        <button type="button" className="add-to-cart-button">
+        <button
+          type="button"
+          className="add-to-cart-button"
+          onClick={() => addToCart(product, quantity)}
+        >
           Add to cart
         </button>
       </div>

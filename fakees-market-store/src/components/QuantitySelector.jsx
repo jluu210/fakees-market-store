@@ -33,7 +33,7 @@ export default function QuantitySelector({
           aria-label="Reset quantity"
           onClick={onReset}
         >
-          Delete
+          Reset
         </button>
       </div>
     </div>

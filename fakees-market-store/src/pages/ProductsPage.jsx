@@ -6,10 +6,8 @@ import {
   getProductById,
 } from "../helpers/api";
 
-import SiteHeader from "../components/SiteHeader";
-import AnnouncementBanner from "../components/AnnouncementBanner";
-import ProductCard from "../components/ProductCard";
 import ProductDetails from "../components/ProductDetails";
+import ProductGrid from "../components/ProductGrid";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
@@ -49,8 +47,6 @@ export default function ProductsPage() {
   if (id && !product) {
     return (
       <main>
-        <AnnouncementBanner />
-        <SiteHeader />
         <p>Product not found.</p>
       </main>
     );
@@ -58,9 +54,6 @@ export default function ProductsPage() {
 
   return (
     <main>
-      <AnnouncementBanner />
-      <SiteHeader />
-
       {product ? (
         <ProductDetails
           product={product}
@@ -72,13 +65,7 @@ export default function ProductsPage() {
       ) : (
         <>
           <h1>{category ? `Products: ${category}` : "Products"}</h1>
-          <ul className="product-grid">
-            {products.map((item) => (
-              <li key={item.id}>
-                <ProductCard product={item} />
-              </li>
-            ))}
-          </ul>
+          <ProductGrid products={products} />
         </>
       )}
     </main>

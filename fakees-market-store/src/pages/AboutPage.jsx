@@ -1,13 +1,8 @@
 import { Link } from "react-router-dom";
-import AnnouncementBanner from "../components/AnnouncementBanner";
-import SiteHeader from "../components/SiteHeader";
 
 export default function AboutPage() {
   return (
     <main className="page about-page">
-      <AnnouncementBanner />
-      <SiteHeader />
-
       <section className="about-hero">
         <p className="hero-eyebrow">Our story</p>
         <h1>Thoughtful finds for everyday living</h1>
