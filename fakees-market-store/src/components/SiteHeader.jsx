@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import Navigation from "./Navigation";
-import { useCart } from "../context/CartContext";
+import Navigation from "./Navigation.jsx";
+import { useCart } from "../context/CartContext.jsx";
 
 export default function SiteHeader() {
   const { itemCount } = useCart();
