@@ -32,7 +32,14 @@
   font-weight: 700;
   line-height: 1;
 }
-
+button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
 @media (max-width: 650px) {
   .site-header {
     flex-wrap: wrap;

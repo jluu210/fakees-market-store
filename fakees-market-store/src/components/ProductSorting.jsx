@@ -44,7 +44,7 @@ export default function ProductSorting({
         </ul>
       </fieldset>
 
-      <label>
+      <label className="sort-by-dropdown">
         Sort by
         <select
           value={sortBy}
@@ -57,7 +57,7 @@ export default function ProductSorting({
         </select>
       </label>
 
-      <label>
+      <label className="order-by-dropdown">
         Order
         <select
           value={sortOrder}

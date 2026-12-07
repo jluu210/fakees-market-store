@@ -1,0 +1,133 @@
+.cart-drawer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.cart-drawer-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / 45%);
+  cursor: pointer;
+}
+
+.cart-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 420px);
+  height: 100%;
+  padding: 1.5rem;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: -4px 0 20px rgb(0 0 0 / 15%);
+}
+
+.cart-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ddd;
+
+  h2 {
+    margin: 0;
+  }
+
+  button {
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    background: transparent;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+.cart-drawer-items {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem 0;
+  list-style: none;
+}
+
+.cart-drawer-item {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+  }
+}
+
+.cart-drawer-view-cart {
+  display: block;
+  margin-top: auto;
+  padding: 0.85rem 1rem;
+  background: #222;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    background: #444;
+  }
+}
+
+.cart-mini-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+
+  img {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    object-fit: contain;
+    border: 1px solid #eee;
+    border-radius: 4px;
+  }
+}
+
+.cart-mini-card-details {
+  min-width: 0;
+
+  h3,
+  p {
+    margin: 0 0 0.35rem;
+  }
+
+  h3 {
+    font-size: 0.95rem;
+  }
+
+  p {
+    color: #555;
+    font-size: 0.875rem;
+  }
+}
+
+.cart-drawer-subtotal {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid #ddd;
+}
+
+@media (max-width: 480px) {
+  .cart-drawer {
+    padding: 1rem;
+  }
+}
