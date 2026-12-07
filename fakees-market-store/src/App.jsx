@@ -15,28 +15,22 @@ import { Route, Switch } from "react-router-dom";
 export default function App() {
   return (
     <CartProvider>
-      <div>
-        <div className="app">
-          <div>
-            <AnnouncementBanner
-              text={"Free Shipping on $50 dollars or more!"}
-            />
-            <SiteHeader />
-          </div>
-          <main>
-            <Switch>
-              <Route exact path="/" component={HomePage} />
-              <Route path="/products" component={ProductsPage} />
-              <Route path="/about" component={AboutPage} />
-              <Route path="/cart" component={CartPage} />
-              <Route path="/cart" component={CartPage} />
-              <Route path="/contact" component={ContactPage} />
-              <Route path="/best-sellers" component={BestSellersPage} />
-              <Route component={NotFoundPage} />
-            </Switch>
-          </main>
-          <Footer />
-        </div>
+      <div className="app">
+        <AnnouncementBanner text={"Free Shipping on $50 dollars or more!"} />
+        <SiteHeader />
+
+        <Switch>
+          <Route exact path="/" component={HomePage} />
+          <Route path="/products" component={ProductsPage} />
+          <Route path="/about" component={AboutPage} />
+          <Route path="/cart" component={CartPage} />
+          <Route path="/cart" component={CartPage} />
+          <Route path="/contact" component={ContactPage} />
+          <Route path="/best-sellers" component={BestSellersPage} />
+          <Route component={NotFoundPage} />
+        </Switch>
+
+        <Footer />
       </div>
     </CartProvider>
   );
