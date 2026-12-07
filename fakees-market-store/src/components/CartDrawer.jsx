@@ -67,6 +67,7 @@ export default function CartDrawer({ isOpen, onClose }) {
                 <QuantitySelector
                   quantity={quantity}
                   label={product.title}
+                  actionText="Delete"
                   onDecrease={() => updateQuantity(product.id, quantity - 1)}
                   onIncrease={() => updateQuantity(product.id, quantity + 1)}
                   onReset={() => removeFromCart(product.id)}

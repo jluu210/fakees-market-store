@@ -36,6 +36,8 @@ export default function ProductDetails({
 
         <QuantitySelector
           quantity={quantity}
+          label={product.title}
+          actionText="Reset"
           onDecrease={onDecrease}
           onIncrease={onIncrease}
           onReset={onReset}

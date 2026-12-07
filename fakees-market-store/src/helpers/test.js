@@ -1,3 +1,5 @@
+//this is created to test the API
+
 import { getProducts, getCategories, getBestSellers } from "./api.js";
 
 try {

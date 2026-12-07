@@ -4,6 +4,9 @@ import Navigation from "./Navigation.jsx";
 import CartDrawer from "./CartDrawer.jsx";
 import { useCart } from "../context/CartContext.jsx";
 
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
+
 export default function SiteHeader() {
   const { itemCount } = useCart();
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -25,10 +28,10 @@ export default function SiteHeader() {
           aria-controls="cart-drawer"
           onClick={() => setIsCartOpen(true)}
         >
-          Cart
+          <FontAwesomeIcon icon={faCartShopping} aria-hidden="true" />
           {itemCount > 0 && (
             <span className="cart-count" aria-hidden="true">
-              {itemCount}
+              ({itemCount})
             </span>
           )}
         </button>

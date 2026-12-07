@@ -3,6 +3,7 @@ export default function QuantitySelector({
   onDecrease,
   onIncrease,
   onReset,
+  actionText = "Reset",
   label = "item",
 }) {
   return (
@@ -31,10 +32,14 @@ export default function QuantitySelector({
         <button
           type="button"
           className="quantity-delete"
-          aria-label={`Remove ${label} from cart`}
+          aria-label={
+            actionText === "Delete"
+              ? `Delete ${label} from cart`
+              : `Reset quantity of ${label} to 1`
+          }
           onClick={onReset}
         >
-          Remove
+          {actionText}
         </button>
       </div>
     </div>
