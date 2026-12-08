@@ -8,7 +8,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
 
 export default function SiteHeader() {
-  const { itemCount } = useCart();
+  const { itemCount, openCart } = useCart();
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   return (
@@ -26,7 +26,7 @@ export default function SiteHeader() {
           aria-label={`Open cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
           aria-expanded={isCartOpen}
           aria-controls="cart-drawer"
-          onClick={() => setIsCartOpen(true)}
+          onClick={openCart}
         >
           <FontAwesomeIcon icon={faCartShopping} aria-hidden="true" />
           {itemCount > 0 && (

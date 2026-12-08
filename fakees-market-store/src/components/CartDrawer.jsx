@@ -3,25 +3,15 @@ import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext.jsx";
 import QuantitySelector from "./QuantitySelector.jsx";
 
-export default function CartDrawer({ isOpen, onClose }) {
-  const { cartItems, updateQuantity, removeFromCart } = useCart();
+export default function CartDrawer() {
+  const { cartItems, updateQuantity, removeFromCart, isCartOpen, closeCart } =
+    useCart();
   const subtotal = cartItems.reduce(
     (total, { product, quantity }) => total + product.price * quantity,
     0
   );
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    function handleKeyDown(event) {
-      if (event.key === "Escape") onClose();
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  if (!isCartOpen) return null;
 
   return (
     <div className="cart-drawer-layer">
@@ -29,7 +19,7 @@ export default function CartDrawer({ isOpen, onClose }) {
         className="cart-drawer-overlay"
         type="button"
         aria-label="Close cart"
-        onClick={onClose}
+        onClick={closeCart}
       />
 
       <aside
@@ -41,7 +31,7 @@ export default function CartDrawer({ isOpen, onClose }) {
       >
         <div className="cart-drawer-header">
           <h2 id="cart-drawer-title">Your cart</h2>
-          <button type="button" onClick={onClose} aria-label="Close cart">
+          <button type="button" onClick={closeCart} aria-label="Close cart">
             ×
           </button>
         </div>
@@ -82,7 +72,14 @@ export default function CartDrawer({ isOpen, onClose }) {
           <strong>${subtotal.toFixed(2)}</strong>
         </div>
 
-        <Link className="cart-drawer-view-cart" to="/cart" onClick={onClose}>
+        <Link
+          className="cart-drawer-view-cart"
+          to="/cart"
+          onClick={() => {
+            closeCart();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
           View cart
         </Link>
       </aside>

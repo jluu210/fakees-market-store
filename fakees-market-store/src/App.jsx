@@ -9,6 +9,7 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 import ProductsPage from "./pages/ProductsPage.jsx";
 
 import AnnouncementBanner from "./components/AnnouncementBanner.jsx";
+import CartDrawer from "./components/CartDrawer.jsx";
 import Footer from "./components/Footer.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
@@ -31,6 +32,7 @@ export default function App() {
         </Switch>
 
         <Footer />
+        <CartDrawer />
       </div>
     </CartProvider>
   );

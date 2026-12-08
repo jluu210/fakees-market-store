@@ -11,9 +11,19 @@ export function CartProvider({ children }) {
     }
   });
 
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
   useEffect(() => {
     localStorage.setItem("cartItems", JSON.stringify(cartItems));
   }, [cartItems]);
+
+  function openCart() {
+    setIsCartOpen(true);
+  }
+
+  function closeCart() {
+    setIsCartOpen(false);
+  }
 
   function addToCart(product, quantity = 1) {
     setCartItems((currentItems) => {
@@ -62,6 +72,9 @@ export function CartProvider({ children }) {
         addToCart,
         removeFromCart,
         updateQuantity,
+        isCartOpen,
+        openCart,
+        closeCart,
       }}
     >
       {children}

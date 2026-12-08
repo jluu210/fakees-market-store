@@ -9,7 +9,12 @@ export default function ProductDetails({
   onIncrease,
   onReset,
 }) {
-  const { addToCart } = useCart();
+  const { addToCart, openCart } = useCart();
+
+  function handleAddToCart() {
+    addToCart(product, quantity);
+    openCart();
+  }
 
   return (
     <section className="product-detail" aria-labelledby="product-title">
@@ -46,7 +51,7 @@ export default function ProductDetails({
         <button
           type="button"
           className="add-to-cart-button"
-          onClick={() => addToCart(product, quantity)}
+          onClick={handleAddToCart}
         >
           Add to cart
         </button>
