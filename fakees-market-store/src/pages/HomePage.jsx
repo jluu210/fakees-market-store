@@ -19,7 +19,6 @@ export default function HomePage() {
 
   return (
     <main className="home-page">
-      <CategoryLinks />
       <div className="high-rated">
         <BestSellersCards />
       </div>

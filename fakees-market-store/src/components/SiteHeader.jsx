@@ -1,31 +1,43 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navigation from "./Navigation.jsx";
-import CartDrawer from "./CartDrawer.jsx";
+import CategoryLinks from "./CategoryLinks.jsx";
 import { useCart } from "../context/CartContext.jsx";
-
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
 
 export default function SiteHeader() {
   const { itemCount, openCart } = useCart();
-  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <>
       <header className="site-header">
-        <Link className="logo" to="/">
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
+        >
+          <span aria-hidden="true">{isMenuOpen ? "×" : "☰"}</span>
+        </button>
+
+        <Link className="logo" to="/" onClick={() => setIsMenuOpen(false)}>
           FAKEES
         </Link>
 
-        <Navigation />
+        <div className="desktop-navigation">
+          <Navigation />
+        </div>
 
         <button
           className="cart-link"
           type="button"
           aria-label={`Open cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
-          aria-expanded={isCartOpen}
-          aria-controls="cart-drawer"
           onClick={openCart}
         >
           <FontAwesomeIcon icon={faCartShopping} aria-hidden="true" />
@@ -37,7 +49,18 @@ export default function SiteHeader() {
         </button>
       </header>
 
-      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      <div className="desktop-category-links">
+        <CategoryLinks />
+      </div>
+
+      <div
+        id="mobile-navigation"
+        className={`mobile-navigation${isMenuOpen ? " is-open" : ""}`}
+        hidden={!isMenuOpen}
+      >
+        <Navigation />
+        <CategoryLinks />
+      </div>
     </>
   );
 }
