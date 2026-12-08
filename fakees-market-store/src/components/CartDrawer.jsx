@@ -43,8 +43,13 @@ export default function CartDrawer() {
             {cartItems.map(({ product, quantity }) => (
               <li key={product.id} className="cart-drawer-item">
                 <div className="cart-mini-card">
-                  <img src={product.image} alt={product.title} />
-
+                  <Link
+                    className="product-card"
+                    to={`/products?id=${product.id}`}
+                    onClick={closeCart}
+                  >
+                    <img src={product.image} alt={product.title} />
+                  </Link>
                   <div className="cart-mini-card-details">
                     <h3>{product.title}</h3>
                     <p>${product.price.toFixed(2)} each</p>

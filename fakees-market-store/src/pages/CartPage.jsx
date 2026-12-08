@@ -1,6 +1,7 @@
 import { useCart } from "../context/CartContext.jsx";
 import QuantitySelector from "../components/QuantitySelector.jsx";
 import BestSellerCards from "../components/BestSellerCards.jsx";
+import { Link } from "react-router-dom";
 
 export default function CartPage() {
   const { cartItems, removeFromCart, updateQuantity, itemCount } = useCart();
@@ -25,11 +26,16 @@ export default function CartPage() {
             <ul className="cart-page-items">
               {cartItems.map(({ product, quantity }) => (
                 <li key={product.id} className="cart-page-item">
-                  <img
-                    className="cart-page-item-image"
-                    src={product.image}
-                    alt={product.title}
-                  />
+                  <Link
+                    className="product-card"
+                    to={`/products?id=${product.id}`}
+                  >
+                    <img
+                      className="cart-page-item-image"
+                      src={product.image}
+                      alt={product.title}
+                    />
+                  </Link>
 
                   <div className="cart-page-item-details">
                     <h2>{product.title}</h2>
