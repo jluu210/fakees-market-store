@@ -79,6 +79,10 @@
   color: #fff;
   font: inherit;
   cursor: pointer;
+  &:hover,
+  &:focus-visible {
+    background: #444;
+  }
 }
 
 @media (max-width: 700px) {

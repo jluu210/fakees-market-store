@@ -1,5 +1,155 @@
 .cart-page {
-  max-width: 800px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 1.5rem;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
+}
+
+.cart-page-main {
+  min-width: 0;
+}
+
+.cart-items-panel,
+.cart-recommendations,
+.cart-summary {
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.cart-page-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ddd;
+
+  h1 {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+}
+
+.cart-empty {
+  margin-bottom: 0;
+}
+
+.cart-page-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-page-item {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #ddd;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.cart-page-item-image {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+.cart-page-item-details {
+  min-width: 0;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+  }
+}
+
+.cart-page-item-price {
+  margin: 0 0 0.75rem;
+  color: #555;
+}
+
+.cart-page-item-subtotal {
+  white-space: nowrap;
+}
+
+.cart-recommendations {
+  margin-top: 1.5rem;
+
+  > h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+  }
+}
+
+.cart-summary {
+  position: sticky;
+  top: 1.5rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+  }
+
+  p {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+}
+
+.checkout-button {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd84d;
+  cursor: pointer;
+
+  &:hover {
+    background: #f2c832;
+  }
+}
+
+@media (max-width: 760px) {
+  .cart-page {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .cart-summary {
+    position: static;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .cart-items-panel,
+  .cart-recommendations,
+  .cart-summary {
+    padding: 1rem;
+  }
+
+  .cart-page-item {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .cart-page-item-image {
+    width: 88px;
+    height: 88px;
+  }
+
+  .cart-page-item-subtotal {
+    grid-column: 2;
+  }
 }

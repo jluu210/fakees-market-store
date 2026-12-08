@@ -1,52 +1,84 @@
-import { useCart } from "../context/CartContext";
-import QuantitySelector from "../components/QuantitySelector";
+import { useCart } from "../context/CartContext.jsx";
+import QuantitySelector from "../components/QuantitySelector.jsx";
+import BestSellerCards from "../components/BestSellerCards.jsx";
 
 export default function CartPage() {
-  const { cartItems, removeFromCart, updateQuantity } = useCart();
+  const { cartItems, removeFromCart, updateQuantity, itemCount } = useCart();
 
-  const total = cartItems.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
+  const subtotal = cartItems.reduce(
+    (sum, { product, quantity }) => sum + product.price * quantity,
     0
   );
 
   return (
-    <main>
-      <h1>Your Cart</h1>
+    <main className="cart-page">
+      <div className="cart-page-main">
+        <section className="cart-items-panel" aria-labelledby="cart-title">
+          <div className="cart-page-heading">
+            <h1 id="cart-title">Shopping Cart</h1>
+            {cartItems.length > 0 && <span>Price</span>}
+          </div>
 
-      {cartItems.length === 0 ? (
-        <p>Your cart is empty.</p>
-      ) : (
-        <>
-          <ul>
-            {cartItems.map(({ product, quantity }) => (
-              <li key={product.id}>
-                <img src={product.image} alt={product.title} width="80" />
+          {cartItems.length === 0 ? (
+            <p className="cart-empty">Your cart is empty.</p>
+          ) : (
+            <ul className="cart-page-items">
+              {cartItems.map(({ product, quantity }) => (
+                <li key={product.id} className="cart-page-item">
+                  <img
+                    className="cart-page-item-image"
+                    src={product.image}
+                    alt={product.title}
+                  />
 
-                <h2>{product.title}</h2>
-                <p>${product.price.toFixed(2)} each</p>
+                  <div className="cart-page-item-details">
+                    <h2>{product.title}</h2>
+                    <p className="cart-page-item-price">
+                      ${product.price.toFixed(2)} each
+                    </p>
 
-                <QuantitySelector
-                  quantity={quantity}
-                  onDecrease={() => updateQuantity(product.id, quantity - 1)}
-                  onIncrease={() => updateQuantity(product.id, quantity + 1)}
-                  onReset={() => updateQuantity(product.id, 1)}
-                />
+                    <QuantitySelector
+                      quantity={quantity}
+                      label={product.title}
+                      actionText="Delete"
+                      onDecrease={() =>
+                        updateQuantity(product.id, quantity - 1)
+                      }
+                      onIncrease={() =>
+                        updateQuantity(product.id, quantity + 1)
+                      }
+                      onReset={() => removeFromCart(product.id)}
+                    />
+                  </div>
 
-                <p>Subtotal: ${(product.price * quantity).toFixed(2)}</p>
+                  <strong className="cart-page-item-subtotal">
+                    ${(product.price * quantity).toFixed(2)}
+                  </strong>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-                <button
-                  type="button"
-                  onClick={() => removeFromCart(product.id)}
-                >
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
+        <section
+          className="cart-recommendations"
+          aria-labelledby="recommendations-title"
+        >
+          <h2 id="recommendations-title">Recommended for you</h2>
+          <BestSellerCards />
+        </section>
+      </div>
 
-          <p>Total: ${total.toFixed(2)}</p>
-        </>
-      )}
+      <aside className="cart-summary" aria-labelledby="cart-summary-title">
+        <h2 id="cart-summary-title">Order summary</h2>
+        <p>
+          Subtotal ({itemCount} {itemCount === 1 ? "item" : "items"}):
+          <strong> ${subtotal.toFixed(2)}</strong>
+        </p>
+        <button className="checkout-button" type="button">
+          Proceed to checkout
+        </button>
+      </aside>
     </main>
   );
 }
