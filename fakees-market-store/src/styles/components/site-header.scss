@@ -74,9 +74,9 @@ button {
   }
 
   .mobile-navigation.is-open {
-    position: absolute;
-    top: 100%;
-    left: 0;
+    position: sticky;
+    top: 50px; // Match the mobile header's height
+    z-index: 99;
     width: 100%;
     max-height: calc(100vh - 80px);
     overflow-y: auto;

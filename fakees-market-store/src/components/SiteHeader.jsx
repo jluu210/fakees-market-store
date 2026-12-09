@@ -49,16 +49,15 @@ export default function SiteHeader() {
             </span>
           )}
         </button>
-
-        <div
-          id="mobile-navigation"
-          className={`mobile-navigation${isMenuOpen ? " is-open" : ""}`}
-          hidden={!isMenuOpen}
-        >
-          <Navigation />
-          <CategoryLinks />
-        </div>
       </header>
+      <div
+        id="mobile-navigation"
+        className={`mobile-navigation${isMenuOpen ? " is-open" : ""}`}
+        hidden={!isMenuOpen}
+      >
+        <Navigation />
+        <CategoryLinks />
+      </div>
 
       <div className="desktop-category-links">
         <CategoryLinks />
