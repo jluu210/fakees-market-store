@@ -5,6 +5,7 @@ import CategoryLinks from "./CategoryLinks.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCartShopping } from "@fortawesome/free-solid-svg-icons";
+import fakeesLogo from "../assets/fakees-logo.png";
 
 export default function SiteHeader() {
   const { itemCount, openCart } = useCart();
@@ -27,7 +28,7 @@ export default function SiteHeader() {
         </button>
 
         <Link className="logo" to="/" onClick={() => setIsMenuOpen(false)}>
-          FAKEES
+          <img src={fakeesLogo} alt="FAKEES" />
         </Link>
 
         <div className="desktop-navigation">

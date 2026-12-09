@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { getProducts } from "../helpers/api";
 import { Link } from "react-router-dom";
 
-import CategoryLinks from "../components/CategoryLinks";
 import BestSellersCards from "../components/BestSellerCards";
 import ProductGrid from "../components/ProductGrid";
 

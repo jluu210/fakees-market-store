@@ -58,6 +58,12 @@ export default function ContactPage() {
             </button>
             <button type="submit">Send message</button>
           </div>
+          <div>
+            <p>
+              This is a school project. Your information is not saved or stored
+              anywhere.
+            </p>
+          </div>
         </form>
       </div>
     </main>
