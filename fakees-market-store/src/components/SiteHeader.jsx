@@ -37,7 +37,9 @@ export default function SiteHeader() {
         <button
           className="cart-link"
           type="button"
-          aria-label={`Open cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
+          aria-label={`Open cart, ${itemCount} ${
+            itemCount === 1 ? "item" : "items"
+          }`}
           onClick={openCart}
         >
           <FontAwesomeIcon icon={faCartShopping} aria-hidden="true" />
@@ -47,18 +49,18 @@ export default function SiteHeader() {
             </span>
           )}
         </button>
+
+        <div
+          id="mobile-navigation"
+          className={`mobile-navigation${isMenuOpen ? " is-open" : ""}`}
+          hidden={!isMenuOpen}
+        >
+          <Navigation />
+          <CategoryLinks />
+        </div>
       </header>
 
       <div className="desktop-category-links">
-        <CategoryLinks />
-      </div>
-
-      <div
-        id="mobile-navigation"
-        className={`mobile-navigation${isMenuOpen ? " is-open" : ""}`}
-        hidden={!isMenuOpen}
-      >
-        <Navigation />
         <CategoryLinks />
       </div>
     </>
