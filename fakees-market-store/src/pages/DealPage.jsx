@@ -12,10 +12,10 @@ export default function DealPage() {
   return (
     <main className="deal-page">
       {submitted ? (
-        <Link className="deal-toast" role="status" aria-live="polite" to="/">
+        <div className="deal-toast" role="status" aria-live="polite">
           <p>Your email has been submitted.</p>
-          <p>Press to go back home.</p>
-        </Link>
+          <Link to="/">Go back home</Link>
+        </div>
       ) : (
         <section className="deal-card" aria-labelledby="deal-heading">
           <p className="deal-eyebrow">Stay in the loop</p>
