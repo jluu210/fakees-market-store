@@ -9,9 +9,10 @@
 .bestseller-card {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0.525rem;
+  align-items: center;
+  gap: 1.525rem;
   min-width: 0;
+
   height: auto;
   padding: 0.525rem;
   border: 1px solid #e5e5e5;
