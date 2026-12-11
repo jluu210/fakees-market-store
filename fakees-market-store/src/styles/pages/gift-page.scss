@@ -1,0 +1,121 @@
+.gifts-page {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 5rem) 0 4rem;
+
+  &__intro {
+    max-width: 620px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+    }
+
+    p {
+      margin: 0;
+      color: #5c5c5c;
+      line-height: 1.6;
+    }
+
+    .gifts-page__eyebrow {
+      margin-bottom: 0.5rem;
+      color: #8a4b35;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.gift-card {
+  overflow: hidden;
+  border: 1px solid #e7e2dd;
+  border-radius: 12px;
+  background: #fff;
+
+  &__art {
+    display: flex;
+    min-height: 190px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #f2e8dc;
+    color: #422b22;
+
+    span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    strong {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1;
+    }
+  }
+
+  &__details {
+    padding: 1.25rem;
+
+    h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: #5c5c5c;
+    }
+
+    button {
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      border-radius: 6px;
+      background: #222;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+
+      &:hover {
+        background: #444;
+      }
+
+      &:focus-visible {
+        outline: 3px solid #8a4b35;
+        outline-offset: 3px;
+      }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .gifts-page__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .gift-card {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.8fr) 1.2fr;
+
+    &__art {
+      min-height: 160px;
+    }
+
+    &__details {
+      align-self: center;
+    }
+  }
+}
